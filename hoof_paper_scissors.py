@@ -1,11 +1,16 @@
+import sys
+
+sys.stdin = open('hps.in', 'r')
+sys.stdout = open('hps.out', 'w')
+
 n = int(input())
 
 p = [0] * (n + 1)
-r = [0] *  (n + 1)
+r = [0] * (n + 1)
 s = [0] * (n + 1)
 
 for i in range(1, n + 1):
-    opponent = input()
+    opponent = input().strip()
 
     s[i] = s[i - 1] + (1 if opponent == 'P' else 0)
     p[i] = p[i - 1] + (1 if opponent == 'H' else 0)
